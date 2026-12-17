@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MineMate AI 💜</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#100d20;color:white}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#19132d;position:sticky;top:0;z-index:2;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold;color:#d9a5ff}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+section{padding:55px 7%;scroll-margin-top:85px}
+.hero{text-align:center;background:linear-gradient(135deg,#35205f,#17132c);padding:85px 7%}
+h1{font-size:clamp(35px,7vw,65px);margin:10px}
+h2{color:#e2b8ff}
+p{color:#c9c1dc;line-height:1.6}
+button{border:0;border-radius:13px;padding:13px 20px;background:#a75cf5;color:white;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+.card{background:#211a38;border:1px solid #483566;border-radius:18px;padding:22px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+input,select{width:100%;padding:13px;margin:8px 0 18px;background:#151127;border:1px solid #574477;border-radius:10px;color:white}
+label{font-weight:bold;color:#e5d6ff}
+.small{font-size:13px;color:#c0b5d4}
+#chatbox{height:230px;overflow:auto;background:#151127;padding:12px;border-radius:12px;margin-bottom:12px}
+.message{padding:10px;margin:8px 0;border-radius:10px;background:#30234b}
+footer{text-align:center;padding:30px;color:#a99cbe}
+a:focus,button:focus,input:focus,select:focus{outline:2px solid #e2b8ff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⛏️ MineMate AI</div>
+ <nav aria-label="Main navigation">
+  <a href="#home">Home</a><a href="#creator">Create</a><a href="#companions">Roles</a><a href="#chat">Chat</a><a href="#connect">Connect</a>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home">
+ <div style="font-size:55px" aria-hidden="true">⛏️🏡💜</div>
+ <h1>Meet your Minecraft bestie!</h1>
+ <p>Create your own AI companion. Give them a name, personality, and special abilities.</p>
+ <a href="#creator"><button type="button">Create My Bestie ✨</button></a>
+</section>
+<section id="creator">
+ <h2>💗 Create your AI bestie</h2><p>Design the Minecraft companion of your dreams!</p>
+ <div class="card">
+  <label for="name">What is your AI's name?</label><input id="name" placeholder="Example: Luna">
+  <label for="personality">Choose a personality</label>
+  <select id="personality"><option>Funny and playful</option><option>Sweet and caring</option><option>Brave and protective</option><option>Quiet and mysterious</option><option>Chaotic and silly</option></select>
+  <label for="role">Choose a companion role</label>
+  <select id="role"><option>Builder 🏡</option><option>Fighter ⚔️</option><option>Explorer 🧭</option><option>Friend 💗</option></select>
+  <label for="talk">How often should your bestie talk?</label>
+  <select id="talk"><option>All the time</option><option>Sometimes</option><option>Only when I talk first</option></select>
+  <label for="build">What should your bestie build?</label><input id="build" placeholder="Houses, castles, cities...">
+  <label for="protect">Should your bestie protect you?</label>
+  <select id="protect"><option>Yes!</option><option>No</option></select>
+  <button type="button" onclick="createBestie()">Create my companion 💜</button>
+ </div>
+ <div class="card" id="result" hidden aria-live="polite"><h2>Your new bestie! 🎉</h2><div id="profile"></div></div>
+</section>
+<section id="companions">
+ <h2>🌟 Companion roles</h2>
+ <div class="grid">
+  <div class="card"><h3>🏡 Builder AI</h3><p>Plans houses, castles, and amazing builds.</p></div>
+  <div class="card"><h3>⚔️ Fighter AI</h3><p>Designed to defend you from Minecraft monsters.</p></div>
+  <div class="card"><h3>🧭 Explorer AI</h3><p>Explores the world and searches for resources.</p></div>
+  <div class="card"><h3>💗 Friend AI</h3><p>Chats, jokes around, and remembers adventures.</p></div>
+ </div>
+</section>
+<section id="chat">
+ <h2>💬 Talk to your bestie</h2>
+ <div class="card">
+  <div id="chatbox" aria-live="polite"><div class="message">💜 Your bestie: Hiiii! I'm excited for our Minecraft adventure!</div></div>
+  <label for="chatinput">Your message</label><input id="chatinput" placeholder="Say something..." onkeydown="if(event.key==='Enter')sendMessage()">
+  <button type="button" onclick="sendMessage()">Send message</button>
+  <p class="small">This is a sample chat. A real AI service must be connected for intelligent replies.</p>
+ </div>
+</section>
+<section id="connect">
+ <h2>🎮 Minecraft connection</h2>
+ <div class="card">
+  <h3>Connect your Minecraft world</h3>
+  <p>MineMate AI is designed for Minecraft Bedrock Edition.</p>
+  <p><strong style="color:#ffcf78">● Not connected</strong></p>
+  <p class="small">The actual Minecraft companion requires a separate Bedrock-compatible bot and server integration. This demo does not connect to or control Minecraft yet.</p>
+  <button type="button" onclick="alert('Minecraft integration is not set up yet!')">Set up connection</button>
+ </div>
+</section>
+</main>
+<footer>Made with 💜 for Minecraft besties · MineMate AI</footer>
+<script>
+let bestieName="Bestie";
+function escapeHTML(value){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function createBestie(){
+ bestieName=document.getElementById("name").value.trim()||"Bestie";
+ const personality=document.getElementById("personality").value;
+ const role=document.getElementById("role").value;
+ const talk=document.getElementById("talk").value;
+ const build=document.getElementById("build").value||"Anything amazing";
+ const protect=document.getElementById("protect").value;
+ document.getElementById("profile").innerHTML=
+ `<h3>💜 ${escapeHTML(bestieName)}</h3><p>Personality: ${escapeHTML(personality)}</p><p>Role: ${escapeHTML(role)}</p><p>Talking: ${escapeHTML(talk)}</p><p>Favorite builds: ${escapeHTML(build)}</p><p>Protection: ${escapeHTML(protect)}</p><p>Your companion profile has been created on this demo page!</p>`;
+ document.getElementById("result").hidden=false;
+}
+function sendMessage(){
+ const input=document.getElementById("chatinput"),message=input.value.trim();
+ if(!message)return;
+ const box=document.getElementById("chatbox");
+ const user=document.createElement("div");user.className="message";user.textContent="🧑 You: "+message;box.appendChild(user);
+ const reply=document.createElement("div");reply.className="message";reply.textContent="💜 "+bestieName+": That sounds fun! I can't wait for our Minecraft adventure!";box.appendChild(reply);
+ box.scrollTop=box.scrollHeight;input.value="";
+}
+</script>
+</body>
+</html>
